@@ -1,0 +1,283 @@
+/* =========================================================
+   ROYAL CUISINE — THEME OVERRIDES  (load this LAST on every page)
+   1. Fonts & font colours   (paste your font CSS values here)
+   2. Floating oval sticky transparent navbar
+   3. Golden glossy buttons (every button on the website)
+   4. Hero tweaks
+========================================================= */
+
+/* ---------- 1. FONTS & COLOURS ----------
+   Change these variables (or paste your own CSS below them)
+   and the whole website follows.                         */
+:root {
+    /* same font style as the About Us page, used on every page */
+    --rc-heading-font: "Cormorant Garamond", Georgia, serif;
+    --rc-body-font: "Lato", Arial, sans-serif;
+    --rc-cream: #f5efe3;
+    --rc-muted: #b9b1a3;
+
+    /* gold button palette (matches the reference button) */
+    --gold-1: #b47b0b;
+    --gold-2: #d8a11c;
+    --gold-3: #f1cb4f;
+    --gold-4: #fff0a6;
+    --gold-text: #1b1304;
+}
+
+/* ---------- 2. NAVBAR : oval · sticky · transparent ---------- */
+.header,
+.header.scrolled {
+    position: fixed;
+    inset: 14px 0 auto 0;
+    width: 100%;
+    z-index: 1000;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;           /* only the pill itself is clickable */
+}
+
+.header .navbar {
+    position: relative;
+    width: min(100% - 40px, 1550px);   /* 1240px + 25% */
+    min-height: 70px;
+    margin: 0 auto;
+    padding: 0 12px 0 22px;
+    gap: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(14, 11, 7, 0.30);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    pointer-events: auto;
+    transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.header.scrolled .navbar {
+    background: rgba(14, 11, 7, 0.52);
+    border-color: rgba(240, 217, 157, 0.28);
+}
+
+/* brand = logo + subtitle side by side */
+.header .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+.header .logo .brand-mark {
+    width: auto;
+    height: 50px;
+    max-height: 50px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35));
+}
+.header .logo .brand-subtitle {
+    width: auto;
+    height: 38px;
+    max-height: 38px;
+    object-fit: contain;
+}
+
+.header .nav-links { gap: clamp(16px, 2.2vw, 34px); }
+.header .nav-links a { text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+
+/* ---------- 3. GOLDEN GLOSSY BUTTONS ---------- */
+.nav-button,
+.rc-btn-gold,
+.rc-btn-outline,
+.rc-price-button,
+.gold-btn,
+.gold-outline-btn,
+.submit-btn,
+.contact-hero-button,
+.contact-submit-button,
+.menu-explore-btn,
+.mc-more,
+.mf-btn.active {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 232, 150, 0.85);
+    background-color: var(--gold-2);
+    background-image:
+        linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.20) 46%, rgba(255,255,255,0) 50%),
+        linear-gradient(100deg, var(--gold-1) 0%, var(--gold-2) 30%, var(--gold-3) 64%, var(--gold-4) 100%);
+    color: var(--gold-text);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .80),
+        inset 0 -2px 5px rgba(120, 70, 0, .35),
+        0 7px 20px rgba(200, 150, 30, .28);
+    transition: transform .3s ease, filter .3s ease, box-shadow .3s ease;
+}
+
+/* moving shine on hover */
+.nav-button::after,
+.rc-btn-gold::after,
+.rc-btn-outline::after,
+.rc-price-button::after,
+.gold-btn::after,
+.gold-outline-btn::after,
+.submit-btn::after,
+.contact-hero-button::after,
+.contact-submit-button::after,
+.menu-explore-btn::after,
+.mc-more::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: -70%;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg);
+    transition: left .6s ease;
+    pointer-events: none;
+}
+.nav-button:hover::after,
+.rc-btn-gold:hover::after,
+.rc-btn-outline:hover::after,
+.rc-price-button:hover::after,
+.gold-btn:hover::after,
+.gold-outline-btn:hover::after,
+.submit-btn:hover::after,
+.contact-hero-button:hover::after,
+.contact-submit-button:hover::after,
+.menu-explore-btn:hover::after,
+.mc-more:hover::after { left: 130%; }
+
+.nav-button:hover,
+.rc-btn-gold:hover,
+.rc-btn-outline:hover,
+.rc-price-button:hover,
+.gold-btn:hover,
+.gold-outline-btn:hover,
+.submit-btn:hover,
+.contact-hero-button:hover,
+.contact-submit-button:hover:not(:disabled),
+.menu-explore-btn:hover,
+.mc-more:hover,
+.mf-btn.active:hover,
+.mf-btn:hover {
+    color: var(--gold-text);
+    border-color: rgba(255, 240, 170, 1);
+    background-color: var(--gold-3);
+    background-image:
+        linear-gradient(180deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,.22) 46%, rgba(255,255,255,0) 50%),
+        linear-gradient(100deg, var(--gold-1) 0%, var(--gold-2) 30%, var(--gold-3) 64%, var(--gold-4) 100%);
+    filter: brightness(1.08) saturate(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .90),
+        inset 0 -2px 5px rgba(120, 70, 0, .35),
+        0 12px 30px rgba(214, 160, 40, .42);
+}
+
+.nav-button i, .rc-btn i, .rc-price-button i, .gold-btn i, .gold-outline-btn i,
+.contact-hero-button i, .contact-submit-button i, .menu-explore-btn i, .mc-more i,
+.mf-btn.active i { color: inherit; }
+
+.contact-submit-button:disabled { filter: grayscale(.4) brightness(.8); cursor: not-allowed; }
+
+/* ---------- 4. HERO ---------- */
+/* round logo removed from hero; this keeps "A World of Flavours"
+   starting exactly where the logo used to start */
+.rc-hero-content { padding-bottom: 136px; }
+@media (max-width: 768px) { .rc-hero-content { padding-bottom: 110px; } }
+
+/* inner-page heroes sit under the floating navbar */
+.reservation-hero { padding-top: 110px; }
+.contact-hero { padding-top: 120px; }
+
+/* ---------- 5. RESPONSIVE NAVBAR ---------- */
+@media (max-width: 1024px) {
+    .header .navbar { padding: 0 12px 0 16px; gap: 12px; }
+    .header .menu-toggle { display: flex; align-items: center; justify-content: center; margin-left: 0; }
+    .header .navbar > .logo { margin-right: auto; }
+    .header .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 22px 16px;
+        border: 1px solid rgba(240, 217, 157, .25);
+        border-radius: 28px;
+        background: rgba(12, 9, 6, .94);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+    }
+    .header .nav-links.active { display: flex; }
+    .header .nav-links li a { display: block; padding: 13px 4px; }
+}
+@media (max-width: 560px) {
+    .header { inset: 10px 0 auto 0; }
+    .header .navbar { width: calc(100% - 20px); min-height: 62px; }
+    .header .logo .brand-mark { height: 42px; max-height: 42px; }
+    .header .logo .brand-subtitle { height: 30px; max-height: 30px; }
+    .header .nav-button { display: none; }
+}
+@media (max-width: 380px) {
+    .header .logo .brand-subtitle { display: none; }
+}
+
+/* all buttons share the same pill shape */
+.gold-btn, .gold-outline-btn, .submit-btn, .contact-hero-button,
+.contact-submit-button, .menu-explore-btn, .mc-more { border-radius: 999px; }
+
+
+/* ---------- 6. FONTS (About Us style everywhere) ---------- */
+body, button, input, textarea, select { font-family: var(--rc-body-font); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--rc-heading-font); }
+.rc-hero h1 { letter-spacing: -0.02em; }
+
+/* ---------- 7. GLASS CARDS (every card on the website) ---------- */
+:root { --card-radius: 28px; }
+
+.mc, .mc-cta, .food-card, .experience-card, .rc-category-card,
+.reservation-price-card, .group-card, .contact-info-card, .contact-form-card,
+#specialSlider {
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+}
+
+/* cards without a photo get the transparent glass fill */
+.mc, .reservation-price-card, .group-card,
+.contact-info-card, .contact-form-card, .experience-card:not(:has(img)) {
+    background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+    animation: none;
+}
+.mc-cta { background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035)); }
+
+.mc:hover, .group-card:hover, .reservation-price-card:hover {
+    border-color: rgba(240, 217, 157, 0.55);
+}
+
+/* ---------- 8. MENU PAGE: small centred "Explore category" button ---------- */
+.mc-more {
+    width: fit-content;
+    min-height: 0;
+    margin: 16px auto 22px;
+    padding: 8px 18px;
+    gap: 10px;
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    border-radius: 999px;
+}
+.mc-cta .mc-more { max-width: none; margin: 10px auto 0; }
+
+/* ---------- 9. HOME "OUR BUFFET PRICING": keep the golden aurora animated border ---------- */
+.rc-price-card { border-radius: 24px; }
+
+/* ---------- 10. FOOTER BRAND: logo + subtitle image ---------- */
+.footer-logo { gap: 14px; }
+.footer-logo .footer-logo-img { width: auto; height: 56px; }
+.footer-logo .footer-subtitle { width: auto; height: 42px; object-fit: contain; }

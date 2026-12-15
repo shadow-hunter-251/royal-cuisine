@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservation | Royal Cuisine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/reservation.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/luxury.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <div id="nav-placeholder"></div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="reservation-hero">
+            <div class="reservation-hero-overlay"></div>
+
+            <div class="reservation-hero-content">
+                <span class="reservation-eyebrow">ROYAL CUISINE EXPERIENCE</span>
+
+                <h1>Reserve Your <span>Royal Experience</span></h1>
+
+                <p>
+                    Make your moments special with an unforgettable
+                    international buffet dining experience.
+                </p>
+
+                <div class="hero-booking-tags">
+                    <span>Lunch Buffet</span>
+                    <span>Dinner Buffet</span>
+                    <span>Group Dining</span>
+                </div>
+
+                <a href="#reservation-form" class="gold-btn">
+                    BOOK YOUR TABLE
+                </a>
+            </div>
+
+            <div class="hero-bottom-line"></div>
+        </section>
+
+
+        <!-- INTRO -->
+        <section class="reservation-intro section-container">
+
+            <span class="section-eyebrow">YOUR TABLE AWAITS</span>
+
+            <h2>Make a Reservation</h2>
+
+            <p>
+                Plan your visit in advance and let us prepare
+                a memorable dining experience for you and your guests.
+            </p>
+
+            <div class="intro-divider">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+
+        </section>
+
+
+        <!-- RESERVATION FORM -->
+        <section class="reservation-main section-container" id="reservation-form">
+
+            <div class="reservation-form-wrapper">
+
+                <div class="form-heading">
+                    <span class="section-eyebrow">BOOK YOUR EXPERIENCE</span>
+                    <h2>Reservation Details</h2>
+                    <p>Please provide your booking information below.</p>
+                </div>
+
+                <form id="reservationForm">
+
+                    <!-- BOOKING DETAILS -->
+                    <div class="form-section">
+
+                        <div class="form-section-title">
+                            <span class="form-number">01</span>
+
+                            <div>
+                                <h3>Booking Details</h3>
+                                <p>Choose your dining experience</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label>Dining Experience <span>*</span></label>
+
+                                <div class="experience-options">
+
+                                    <label class="experience-option">
+                                        <input type="radio" name="experience" value="Lunch Buffet" required>
+
+                                        <span class="experience-card">
+                                            <span class="experience-icon">☀</span>
+                                            <strong>Lunch Buffet</strong>
+                                            <small>Sunday – Saturday</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="experience-option">
+                                        <input type="radio" name="experience" value="Dinner Buffet" required>
+
+                                        <span class="experience-card">
+                                            <span class="experience-icon">✦</span>
+                                            <strong>Dinner Buffet</strong>
+                                            <small>Every Evening</small>
+                                        </span>
+                                    </label>
+
+                                </div>
+                            </div>
+
+
+                            <div class="form-group full-width">
+                                <label>Dining Area <span>*</span></label>
+
+                                <select name="diningArea" id="diningArea" required>
+                                    <option value="">Select Dining Area</option>
+                                    <option value="Main Hall">Main Hall</option>
+                                    <option value="Rooftop">Rooftop</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Reservation Date <span>*</span></label>
+                                <input type="date" name="reservationDate" id="reservationDate" required>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Preferred Time <span>*</span></label>
+
+                                <select name="reservationTime" id="reservationTime" required>
+                                    <option value="">Select Time</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Number of Adults <span>*</span></label>
+
+                                <select name="adults" required>
+                                    <option value="">Select Adults</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                    <option>7</option>
+                                    <option>8</option>
+                                    <option>9</option>
+                                    <option>10</option>
+                                    <option>11</option>
+                                    <option>12</option>
+                                    <option>13</option>
+                                    <option>14</option>
+                                    <option>15</option>
+                                    <option>16</option>
+                                    <option>17</option>
+                                    <option>18</option>
+                                    <option>19</option>
+                                    <option>20</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Children (Age 3–8)</label>
+
+                                <select name="children">
+                                    <option value="0">0</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                    <option>7</option>
+                                    <option>8</option>
+                                    <option>9</option>
+                                    <option>10</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="booking-note" id="areaNote">
+                            <span>✦</span>
+                            Please select your dining experience and area.
+                        </div>
+
+                    </div>
+
+
+                    <!-- GUEST INFORMATION -->
+                    <div class="form-section">
+
+                        <div class="form-section-title">
+                            <span class="form-number">02</span>
+
+                            <div>
+                                <h3>Guest Information</h3>
+                                <p>Tell us how to reach you</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Full Name <span>*</span></label>
+                                <input type="text" name="guestName" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number <span>*</span></label>
+                                <input type="tel" name="phone" placeholder="01XXXXXXXXX" pattern="[0-9+\-\s]{8,20}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="example@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Occasion</label>
+
+                                <select name="occasion">
+                                    <option value="Regular Dining">Regular Dining</option>
+                                    <option value="Birthday">Birthday</option>
+                                    <option value="Anniversary">Anniversary</option>
+                                    <option value="Corporate Event">Corporate Event</option>
+                                    <option value="Family Gathering">Family Gathering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Special Requests</label>
+
+                                <textarea name="specialRequest" rows="4"
+                                    placeholder="Any special arrangements or requests?"></textarea>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUMMARY -->
+                    <div class="booking-summary">
+
+                        <div class="summary-heading">
+                            <span>✦</span>
+                            <h3>Your Booking Summary</h3>
+                        </div>
+
+                        <div class="summary-grid">
+
+                            <div>
+                                <small>Experience</small>
+                                <strong id="summaryExperience">Not selected</strong>
+                            </div>
+
+                            <div>
+                                <small>Dining Area</small>
+                                <strong id="summaryArea">Not selected</strong>
+                            </div>
+
+                            <div>
+                                <small>Guests</small>
+                                <strong id="summaryGuests">Not selected</strong>
+                            </div>
+
+                            <div>
+                                <small>Date</small>
+                                <strong id="summaryDate">Not selected</strong>
+                            </div>
+
+                        </div>
+
+                        <p>
+                            Your reservation will remain pending until
+                            our team reviews and confirms your request.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-submit-area">
+
+                        <button type="submit" class="gold-btn submit-btn">
+                            SUBMIT RESERVATION REQUEST
+                            <span>→</span>
+                        </button>
+
+                        <p>
+                            For direct booking assistance:
+                            <a href="tel:01771120840">01771120840 - 41</a>
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- GROUP RESERVATION -->
+        <section class="group-reservation" id="group-reservation-info">
+
+            <div class="group-reservation-inner section-container">
+
+                <div class="group-content">
+
+                    <span class="section-eyebrow">CELEBRATE TOGETHER</span>
+
+                    <h2>Planning a <span>Group Event?</span></h2>
+
+                    <p>
+                        From family celebrations to corporate gatherings,
+                        Royal Cuisine offers special arrangements for
+                        larger groups.
+                    </p>
+
+                    <a href="tel:01771120840" class="gold-outline-btn">
+                        CALL FOR GROUP BOOKING
+                    </a>
+
+                </div>
+
+
+                <div class="group-options">
+
+                    <div class="group-card">
+                        <span>01</span>
+                        <h3>Main Hall</h3>
+                        <strong>300 Guests</strong>
+                        <small>Minimum group reservation</small>
+                    </div>
+
+                    <div class="group-card">
+                        <span>02</span>
+                        <h3>Rooftop Lunch</h3>
+                        <strong>100 Guests</strong>
+                        <small>Minimum group reservation</small>
+                    </div>
+
+                    <div class="group-card">
+                        <span>03</span>
+                        <h3>Rooftop Dinner</h3>
+                        <strong>120 Guests</strong>
+                        <small>Minimum group reservation</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRICING -->
+        <section class="reservation-pricing section-container">
+
+            <div class="pricing-heading">
+                <span class="section-eyebrow">ENJOY MORE, PAY LESS</span>
+                <h2>Our Buffet Pricing</h2>
+                <p>Exceptional variety. Unforgettable taste.</p>
+            </div>
+
+
+            <div class="reservation-price-grid">
+
+                <div class="reservation-price-card">
+                    <span class="price-label">WEEKDAY LUNCH</span>
+                    <h3>Sunday – Thursday</h3>
+                    <div class="price-amount">
+                        <sup>৳</sup>850
+                        <small>/ person</small>
+                    </div>
+                    <p>International Buffet Lunch</p>
+                </div>
+
+
+                <div class="reservation-price-card featured-price">
+                    <span class="price-label">WEEKEND & HOLIDAY</span>
+                    <h3>Friday – Saturday</h3>
+                    <div class="price-amount">
+                        <sup>৳</sup>950
+                        <small>/ person</small>
+                    </div>
+                    <p>Buffet Lunch</p>
+                </div>
+
+
+                <div class="reservation-price-card">
+                    <span class="price-label">DINNER EXPERIENCE</span>
+                    <h3>Every Evening</h3>
+                    <div class="price-amount">
+                        <sup>৳</sup>950
+                        <small>/ person</small>
+                    </div>
+                    <p>105+ International Buffet Items</p>
+                </div>
+
+            </div>
+
+
+            <div class="kids-price">
+                <span>Kids (Age 3–8)</span>
+                <strong>৳500 / child</strong>
+            </div>
+
+            <p class="pricing-footnote">
+                VAT & Unlimited Beverages Included.
+                Dinner Buffet Time: 7:00 PM – 10:00 PM.
+            </p>
+
+        </section>
+
+
+        <!-- PROCESS -->
+        <section class="reservation-process">
+
+            <div class="section-container">
+
+                <div class="pricing-heading">
+                    <span class="section-eyebrow">SIMPLE & EASY</span>
+                    <h2>How Reservation Works</h2>
+                </div>
+
+
+                <div class="process-grid">
+
+                    <div class="process-item">
+                        <span>01</span>
+                        <h3>Submit Request</h3>
+                        <p>Fill in your reservation details.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <span>02</span>
+                        <h3>Admin Review</h3>
+                        <p>Our team checks your booking request.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <span>03</span>
+                        <h3>Confirmation</h3>
+                        <p>We contact you to confirm your reservation.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <span>04</span>
+                        <h3>Enjoy Your Buffet</h3>
+                        <p>Visit Royal Cuisine and enjoy your experience.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT CTA -->
+        <section class="reservation-contact-cta">
+
+            <span class="section-eyebrow">WE ARE HERE TO HELP</span>
+
+            <h2>Need Assistance With Your Booking?</h2>
+
+            <p>Our team is ready to help you plan your visit.</p>
+
+            <a href="tel:01771120840" class="gold-btn">
+                CALL 01771120840 - 41
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <div id="footer-placeholder"></div>
+
+
+    <script src="js/site.js"></script>
+    <script src="js/reservation.js"></script>
+
+</body>
+</html>

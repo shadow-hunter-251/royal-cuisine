@@ -1,0 +1,1187 @@
+/* =========================================================
+   ROYAL CUISINE — LUXURY LAYER  (load LAST on every page)
+   Black + metallic gold · PT Serif + Kaushan Script
+   Glass cards · glowing gold · cinematic depth
+   Everything here is an override: delete this file and the
+   site goes back to how it was.
+========================================================= */
+
+/* ---------- 1. TOKENS ---------- */
+:root {
+    --rc-heading-font: 'PT Serif', Georgia, serif;
+    --rc-body-font: 'PT Serif', Georgia, serif;
+    --rc-script-font: 'Kaushan Script', cursive;
+
+    --rc-gold: #E5A817;
+    --rc-gold-light: #FFD700;
+    --rc-gold-bright: #FFF1B8;
+    --rc-gold-deep: #A96D0B;
+    --rc-cream: #FFF9ED;
+    --rc-muted: #C6BBA8;
+    --rc-border: rgba(255, 215, 0, .30);
+
+    /* theme.css button palette */
+    --gold-1: #A96D0B;
+    --gold-2: #E5A817;
+    --gold-3: #FFD700;
+    --gold-4: #FFF1B8;
+
+    --lx-gold-gradient: linear-gradient(115deg, #A96D0B 0%, #E5A817 20%, #FFF1B8 42%, #FFD700 55%, #E5A817 75%, #A96D0B 100%);
+    --lx-gold-glow: 0 0 10px rgba(255, 215, 0, .28), 0 0 26px rgba(255, 190, 35, .16);
+    --lx-glass: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02));
+    --lx-glass-border: rgba(255, 215, 0, .24);
+    --lx-glass-shadow: 0 18px 46px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .12);
+    --card-radius: 22px;
+
+    /* old per-page palettes now point at the new gold */
+    --menu-gold: #E5A817;
+    --menu-gold-light: #FFD700;
+    --menu-gold-dark: #A96D0B;
+    --menu-bg: transparent;
+    --menu-muted: #C6BBA8;
+    --menu-border: rgba(255, 215, 0, .30);
+
+    --res-gold: #E5A817;
+    --res-light-gold: #FFD700;
+    --res-dark: transparent;
+    --res-card: rgba(255, 255, 255, .05);
+    --res-text: #FFF9ED;
+    --res-muted: #C6BBA8;
+    --res-border: rgba(255, 215, 0, .26);
+
+    --lx-page-bg:
+        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(229, 168, 23, .13), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 0% 45%, rgba(169, 109, 11, .10), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 100% 75%, rgba(229, 168, 23, .08), transparent 70%),
+        linear-gradient(180deg, #0B0907, #090705 55%, #0B0907);
+}
+
+/* every text element uses PT Serif (page stylesheets hard-code Lato / Cormorant) */
+:where(p, li, label, input, select, textarea, button, small, strong, span:not([class*="fa-"]), a,
+       h1, h2, h3, h4, h5, h6, td, th) {
+    font-family: var(--rc-body-font) !important;
+}
+
+/* ---------- 2. BASE : depth instead of flat black ---------- */
+html { background: #070605; }
+
+body,
+.contact-page,
+.about-page {
+    background: var(--lx-page-bg);
+    background-attachment: fixed;
+}
+body {
+    font-size: 16px;
+    letter-spacing: .1px;
+}
+
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.01em; }
+p { color: var(--rc-muted); }
+
+::selection { background: var(--rc-gold-light); color: #120C03; }
+
+/* gold scrollbar */
+html { scrollbar-width: thin; scrollbar-color: #C99A2E #0B0907; }
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: #0B0907; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FFE08A, #C99A2E 55%, #8A5A08);
+    border-radius: 10px;
+    border: 2px solid #0B0907;
+}
+
+/* ---------- 3. METALLIC SCRIPT ACCENT WORDS ---------- */
+.rc-hero h1 span,
+.rc-section-heading h2 span,
+.rc-special-heading h2 span,
+.rc-restaurant-content h2 span,
+.rc-booking-content h2 span,
+.script-gold,
+.about-accent,
+.about-hero-subtitle span,
+.menu-hero h1 span,
+.menu-intro h2 span,
+.reservation-hero h1 span,
+.group-content h2 span,
+.contact-page .script-gold {
+    font-family: var(--rc-script-font) !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    background: var(--lx-gold-gradient);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+    text-shadow: none !important;
+    filter: drop-shadow(0 0 9px rgba(255, 190, 35, .22));
+    animation: lxShimmer 7s linear infinite;
+    padding-right: .08em;
+}
+
+@keyframes lxShimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 220% center; }
+}
+
+/* ---------- 4. EYEBROWS / LABELS : glowing gold, wide tracking ---------- */
+.rc-eyebrow,
+.rc-section-label,
+.about-eyebrow,
+.contact-eyebrow,
+.section-eyebrow,
+.reservation-eyebrow,
+.rc-price-tag,
+.price-label,
+.rc-hero-bottom span,
+.hero-bottom-decoration {
+    color: var(--rc-gold-light) !important;
+    font-family: var(--rc-body-font);
+    font-weight: 700;
+    letter-spacing: .26em;
+    text-shadow: 0 0 10px rgba(255, 215, 0, .35), 0 0 22px rgba(255, 190, 35, .15);
+}
+
+/* ornament lines next to centred labels */
+.rc-section-heading > .rc-section-label,
+.menu-intro > .rc-section-label,
+.contact-section-heading > .contact-eyebrow,
+.pricing-heading > .section-eyebrow,
+.reservation-intro > .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+.rc-section-heading > .rc-section-label::before,
+.rc-section-heading > .rc-section-label::after,
+.menu-intro > .rc-section-label::before,
+.menu-intro > .rc-section-label::after,
+.contact-section-heading > .contact-eyebrow::before,
+.contact-section-heading > .contact-eyebrow::after,
+.pricing-heading > .section-eyebrow::before,
+.pricing-heading > .section-eyebrow::after,
+.reservation-intro > .section-eyebrow::before,
+.reservation-intro > .section-eyebrow::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rc-gold-light));
+}
+.rc-section-heading > .rc-section-label::after,
+.menu-intro > .rc-section-label::after,
+.contact-section-heading > .contact-eyebrow::after,
+.pricing-heading > .section-eyebrow::after,
+.reservation-intro > .section-eyebrow::after {
+    background: linear-gradient(90deg, var(--rc-gold-light), transparent);
+}
+
+/* big section headings : bolder, with a soft gold under-glow */
+.rc-section-heading h2,
+.rc-special-heading h2,
+.menu-intro h2,
+.contact-section-heading h2,
+.pricing-heading h2,
+.reservation-intro h2,
+.about-section-heading h2 {
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.15;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, .55);
+}
+
+/* ---------- 5. NAVBAR : gold-edged glass pill ---------- */
+.header .navbar {
+    background: linear-gradient(135deg, rgba(20, 15, 8, .62), rgba(8, 6, 4, .5));
+    border: 1px solid rgba(255, 215, 0, .26);
+    box-shadow:
+        0 14px 44px rgba(0, 0, 0, .5),
+        0 0 0 1px rgba(0, 0, 0, .4),
+        inset 0 1px 0 rgba(255, 241, 184, .22),
+        inset 0 -1px 0 rgba(255, 215, 0, .08);
+}
+.header.scrolled .navbar {
+    background: linear-gradient(135deg, rgba(16, 12, 6, .8), rgba(7, 5, 3, .72));
+    border-color: rgba(255, 215, 0, .4);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, .6), 0 0 26px rgba(255, 190, 35, .1), inset 0 1px 0 rgba(255, 241, 184, .25);
+}
+
+.header .nav-links a {
+    font-family: var(--rc-body-font);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .3px;
+    color: #F1E7D2;
+}
+.header .nav-links a:hover,
+.header .nav-links a.active {
+    color: var(--rc-gold-bright);
+    text-shadow: 0 0 14px rgba(255, 215, 0, .45);
+}
+.header .nav-links a::after {
+    background: var(--lx-gold-gradient);
+    box-shadow: 0 0 10px rgba(255, 215, 0, .7);
+}
+
+/* ---------- 6. BUTTONS ---------- */
+.nav-button,
+.rc-btn,
+.rc-price-button,
+.gold-btn,
+.gold-outline-btn,
+.submit-btn,
+.contact-hero-button,
+.contact-submit-button,
+.menu-explore-btn,
+.mc-more,
+.mf-btn {
+    font-family: var(--rc-body-font);
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+.rc-btn-gold,
+.nav-button,
+.gold-btn,
+.submit-btn,
+.contact-hero-button,
+.contact-submit-button,
+.menu-explore-btn,
+.rc-price-button {
+    background-size: auto, 220% auto;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .8),
+        inset 0 -2px 5px rgba(120, 70, 0, .35),
+        0 6px 22px rgba(229, 168, 23, .3),
+        0 0 28px rgba(255, 190, 35, .12);
+}
+
+/* outline buttons on the home hero etc. become a glass pill with gold ring */
+.rc-btn-outline,
+.gold-outline-btn {
+    color: var(--rc-gold-bright);
+    background-color: rgba(10, 8, 5, .35);
+    background-image: none;
+    border: 1px solid rgba(255, 215, 0, .7);
+    text-shadow: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 18px rgba(255, 190, 35, .1);
+}
+.rc-btn-outline:hover,
+.gold-outline-btn:hover {
+    color: #1A1004;
+    background-image: linear-gradient(100deg, var(--gold-1), var(--gold-2) 30%, var(--gold-3) 64%, var(--gold-4));
+    box-shadow: var(--lx-gold-glow);
+}
+
+/* ---------- 7. HOME HERO ---------- */
+.rc-hero h1 {
+    font-size: clamp(38px, 5.4vw, 80px);
+    line-height: 1.1;
+    max-width: 980px;
+}
+.rc-hero h1 span { margin-top: 6px; font-size: 1.04em; }
+.rc-booking-content h2 { font-size: clamp(32px, 4.8vw, 60px); line-height: 1.15; }
+.rc-booking-content h2 span { font-size: 1.04em; }
+
+.rc-hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(8, 6, 4, .92) 0%, rgba(8, 6, 4, .66) 38%, rgba(8, 6, 4, .22) 75%, rgba(8, 6, 4, .38) 100%),
+        linear-gradient(0deg, #090705 0%, rgba(9, 7, 5, .35) 24%, transparent 55%),
+        radial-gradient(ellipse 60% 55% at 20% 55%, rgba(229, 168, 23, .12), transparent 70%);
+}
+
+.rc-hero h1 {
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, .6);
+}
+.rc-hero-content > p { color: #E8DECB; }
+
+.rc-hero-highlights i,
+.rc-hero-highlights svg { color: var(--rc-gold-light); filter: drop-shadow(0 0 8px rgba(255, 215, 0, .55)); }
+.rc-hero-highlights > div {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 215, 0, .22);
+    background: rgba(10, 8, 5, .38);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.rc-hero-dots button.active {
+    background: var(--lx-gold-gradient);
+    box-shadow: 0 0 12px rgba(255, 215, 0, .6);
+}
+
+/* ---------- 8. DIVIDER ORNAMENTS ---------- */
+.rc-heading-decoration i,
+.about-decoration i,
+.hero-ornament i,
+.gold-divider i,
+.footnote-icon i,
+.intro-divider i {
+    color: var(--rc-gold-light);
+    text-shadow: 0 0 12px rgba(255, 215, 0, .6);
+    filter: drop-shadow(0 0 8px rgba(255, 190, 35, .4));
+}
+.rc-heading-decoration span,
+.about-decoration span,
+.hero-ornament span,
+.intro-divider span {
+    background: linear-gradient(90deg, transparent, var(--rc-gold-light), transparent) !important;
+}
+
+/* ---------- 9. STATS ---------- */
+.rc-stat strong,
+.rc-stat strong span,
+.menu-stats-wrap .rc-stat strong {
+    font-family: var(--rc-heading-font);
+    background: var(--lx-gold-gradient);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(255, 190, 35, .25));
+}
+.rc-intro-stats {
+    border-radius: 26px;
+    border: 1px solid var(--lx-glass-border);
+    background: var(--lx-glass);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--lx-glass-shadow);
+}
+.rc-stat-divider { background: linear-gradient(180deg, transparent, rgba(255, 215, 0, .5), transparent) !important; }
+
+/* ---------- 10. GLASS CARDS (every card) ---------- */
+.reservation-price-card,
+.group-card,
+.process-item,
+.contact-info-card,
+.contact-form-card,
+.rc-restaurant-feature,
+.booking-summary,
+.kids-price,
+.rc-price-note {
+    background: var(--lx-glass);
+    border: 1px solid var(--lx-glass-border);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: var(--lx-glass-shadow);
+    border-radius: var(--card-radius);
+    transition: transform .45s ease, border-color .45s ease, box-shadow .45s ease;
+}
+
+.reservation-price-card:hover,
+.group-card:hover,
+.process-item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 215, 0, .65);
+    box-shadow:
+        0 26px 56px rgba(0, 0, 0, .6),
+        0 0 30px rgba(255, 190, 35, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* menu cards keep their own entrance animation, only the glow is added */
+.mc, .mc-cta { border-color: var(--lx-glass-border); }
+.mc:hover { border-color: rgba(255, 215, 0, .65); box-shadow: 0 26px 56px rgba(0, 0, 0, .6), 0 0 30px rgba(255, 190, 35, .16), inset 0 1px 0 rgba(255, 255, 255, .18); }
+
+/* photo cards : brighter gold frame + glow on hover */
+.rc-category-card,
+.experience-card,
+.rc-gallery-item,
+.rc-restaurant-main-image,
+.rc-restaurant-small-image,
+.rc-special-stage {
+    border: 1px solid var(--lx-glass-border);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .12);
+    transition: transform .45s ease, border-color .45s ease, box-shadow .45s ease;
+}
+.rc-category-card:hover,
+.experience-card:hover,
+.rc-gallery-item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 215, 0, .75);
+    box-shadow: 0 26px 56px rgba(0, 0, 0, .65), 0 0 32px rgba(255, 190, 35, .2), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.rc-category-arrow {
+    border-color: var(--rc-gold);
+    color: var(--rc-gold-light);
+}
+.rc-category-card:hover .rc-category-arrow {
+    background: var(--lx-gold-gradient);
+    color: #171006;
+    box-shadow: 0 0 14px rgba(255, 215, 0, .6);
+}
+
+/* featured pricing card = hero of the section (home cards keep their animated aurora border) */
+.featured-price {
+    border-color: rgba(255, 215, 0, .7) !important;
+    background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 215, 0, .16), transparent 70%),
+        var(--lx-glass) !important;
+    box-shadow: 0 30px 64px rgba(0, 0, 0, .6), 0 0 40px rgba(255, 190, 35, .2), inset 0 1px 0 rgba(255, 255, 255, .2) !important;
+}
+.rc-price-card:hover {
+    box-shadow: 0 28px 64px rgba(0, 0, 0, .55), 0 0 36px rgba(255, 190, 35, .22);
+}
+.rc-price-featured {
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .5), 0 0 40px rgba(255, 190, 35, .16);
+}
+
+/* price numbers = glowing metallic gold */
+.rc-price-amount strong,
+.price-amount,
+.kids-price strong,
+.rc-currency {
+    font-family: var(--rc-heading-font);
+    background: var(--lx-gold-gradient);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(255, 190, 35, .3));
+}
+.price-amount small,
+.rc-per-person {
+    -webkit-text-fill-color: var(--rc-muted);
+    color: var(--rc-muted);
+    filter: none;
+}
+
+.rc-price-icon,
+.rc-restaurant-icon,
+.contact-info-icon,
+.form-number {
+    color: var(--rc-gold-light);
+    border: 1px solid rgba(255, 215, 0, .45);
+    background: radial-gradient(circle at 30% 25%, rgba(255, 215, 0, .24), rgba(255, 215, 0, .04));
+    box-shadow: 0 0 18px rgba(255, 190, 35, .18), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+.rc-price-details i,
+.rc-text-link i,
+.rc-offer-validity i,
+.rc-price-note i,
+.rc-final-note i,
+.footer-notice i { color: var(--rc-gold-light); filter: drop-shadow(0 0 6px rgba(255, 215, 0, .45)); }
+
+.rc-text-link { color: var(--rc-gold-bright); font-weight: 700; letter-spacing: .04em; }
+.rc-text-link:hover { text-shadow: 0 0 14px rgba(255, 215, 0, .5); }
+
+.rc-discount-badge {
+    background: var(--lx-gold-gradient);
+    color: #1A1004;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(255, 190, 35, .5);
+}
+
+/* ---------- 11. INNER PAGE HEROES : cinematic ---------- */
+.reservation-hero,
+.contact-hero,
+.about-hero,
+.menu-hero { position: relative; isolation: isolate; }
+
+.reservation-hero-overlay,
+.menu-hero-overlay {
+    background:
+        radial-gradient(ellipse 60% 55% at 50% 45%, rgba(229, 168, 23, .14), transparent 70%),
+        linear-gradient(0deg, #090705 0%, transparent 32%, transparent 70%, rgba(9, 7, 5, .85) 100%) !important;
+}
+
+.reservation-hero h1,
+.contact-hero h1,
+.about-hero h1,
+.menu-hero h1 {
+    font-size: clamp(40px, 6vw, 78px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, .65);
+}
+
+.hero-booking-tags span,
+.hero-booking-info span {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 215, 0, .3);
+    background: rgba(10, 8, 5, .42);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--rc-gold-bright);
+}
+.hero-booking-info i { color: var(--rc-gold-light); }
+
+/* ---------- 12. ABOUT PAGE ---------- */
+.chef-image-wrapper .chef-image,
+.chef-image {
+    border: 1px solid rgba(255, 215, 0, .35);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, .6), 0 0 30px rgba(255, 190, 35, .1);
+}
+.chef-number {
+    background: var(--lx-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(255, 190, 35, .25));
+}
+.chef-role { color: var(--rc-gold-light); text-shadow: 0 0 10px rgba(255, 215, 0, .3); letter-spacing: .14em; }
+.chef-content h3 { font-size: clamp(28px, 3.2vw, 40px); }
+.experience-number { color: var(--rc-gold-light); text-shadow: 0 0 12px rgba(255, 215, 0, .5); }
+.about-philosophy {
+    background:
+        radial-gradient(ellipse 60% 70% at 50% 50%, rgba(229, 168, 23, .13), transparent 70%),
+        transparent;
+}
+
+/* ---------- 13. MENU PAGE ---------- */
+.mf-btn {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 215, 0, .28);
+    background: rgba(255, 255, 255, .04);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #EADFC8;
+}
+.mc-head h3, .mc-title { font-weight: 700; }
+.mc-list li::before { color: var(--rc-gold-light); text-shadow: 0 0 8px rgba(255, 215, 0, .5); }
+.mc-ico, .mc-badge { color: var(--rc-gold-light); }
+.menu-footnote {
+    border-top: 1px solid rgba(255, 215, 0, .2);
+    background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(229, 168, 23, .1), transparent 70%);
+}
+.menu-footnote > span { color: var(--rc-gold-light); letter-spacing: .3em; text-shadow: 0 0 10px rgba(255, 215, 0, .35); }
+
+/* ---------- 14. RESERVATION FORM : transparent glass, round corners ---------- */
+.reservation-main {
+    position: relative;
+    isolation: isolate;
+}
+/* a dimmed photograph behind the glass so the blur has something to refract */
+.reservation-main::before {
+    content: "";
+    position: absolute;
+    inset: -40px -4vw;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, #090705 0%, rgba(9, 7, 5, .55) 18%, rgba(9, 7, 5, .55) 82%, #090705 100%),
+        radial-gradient(ellipse 60% 50% at 20% 25%, rgba(229, 168, 23, .22), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 80%, rgba(255, 215, 0, .14), transparent 70%),
+        url("../Image/1%20(2).jpg") center / cover no-repeat;
+    opacity: .9;
+    pointer-events: none;
+}
+
+.reservation-form-wrapper {
+    position: relative;
+    padding: clamp(26px, 4.4vw, 56px);
+    border-radius: 34px;
+    border: 1px solid rgba(255, 215, 0, .3);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .025) 55%, rgba(255, 215, 0, .03));
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, .6),
+        0 0 50px rgba(255, 190, 35, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .22),
+        inset 0 0 0 1px rgba(255, 255, 255, .03);
+}
+.reservation-form-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(255, 241, 184, .75), rgba(255, 215, 0, .05) 38%, rgba(255, 215, 0, .05) 62%, rgba(229, 168, 23, .6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    opacity: .55;
+}
+
+.form-heading h2 { font-size: clamp(30px, 3.8vw, 46px); }
+
+.form-section {
+    border-radius: 26px;
+    border: 1px solid rgba(255, 215, 0, .16);
+    background: rgba(8, 6, 4, .28);
+}
+
+.form-number {
+    border-radius: 50%;
+    font-family: var(--rc-heading-font);
+    background: var(--lx-gold-gradient);
+    background-size: 200% auto;
+    color: #1A1004;
+    border: 0;
+    box-shadow: 0 0 20px rgba(255, 190, 35, .4), inset 0 1px 0 rgba(255, 255, 255, .6);
+    -webkit-text-fill-color: #1A1004;
+    filter: none;
+}
+
+.form-group label,
+.contact-input-group label {
+    color: #EBDFC6;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+.form-group label span { color: var(--rc-gold-light); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    min-height: 52px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--rc-cream);
+    font-family: var(--rc-body-font);
+    font-size: 15px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35);
+}
+.form-group textarea { border-radius: 18px; }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(230, 218, 192, .45); }
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover { border-color: rgba(255, 215, 0, .4); }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--rc-gold-light);
+    background: rgba(255, 255, 255, .09);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, .14), 0 0 22px rgba(255, 190, 35, .22);
+}
+.form-group select option { background: #15110A; color: #FFF9ED; }
+
+/* dining-experience radio cards */
+.experience-option .experience-card {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: none;
+    overflow: visible;
+    transition: all .35s ease;
+}
+.experience-option:hover .experience-card { border-color: rgba(255, 215, 0, .5); transform: translateY(-2px); }
+.experience-option input:checked + .experience-card {
+    border-color: var(--rc-gold-light);
+    background: linear-gradient(145deg, rgba(255, 215, 0, .2), rgba(255, 215, 0, .05));
+    box-shadow: 0 0 0 1px rgba(255, 215, 0, .5), 0 0 28px rgba(255, 190, 35, .28);
+}
+.experience-icon { color: var(--rc-gold-light); text-shadow: 0 0 12px rgba(255, 215, 0, .6); }
+
+.booking-note {
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, .22);
+    background: rgba(255, 215, 0, .05);
+}
+.booking-note span, .summary-heading span { color: var(--rc-gold-light); text-shadow: 0 0 10px rgba(255, 215, 0, .5); }
+
+.booking-summary { padding: 26px; border-radius: 26px; }
+.summary-grid strong { color: var(--rc-gold-bright); }
+
+.submit-btn { border-radius: 999px; min-height: 56px; }
+
+/* group + process + cta blocks */
+.group-reservation,
+.reservation-process,
+.reservation-contact-cta {
+    background:
+        radial-gradient(ellipse 60% 80% at 50% 0%, rgba(229, 168, 23, .09), transparent 70%),
+        transparent;
+    border-color: rgba(255, 215, 0, .15);
+}
+.group-card strong { color: var(--rc-gold-bright); text-shadow: 0 0 12px rgba(255, 215, 0, .3); }
+.group-card > span,
+.process-item > span {
+    background: var(--lx-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-family: var(--rc-heading-font);
+    filter: drop-shadow(0 0 8px rgba(255, 190, 35, .3));
+}
+
+/* ---------- 15. CONTACT PAGE ---------- */
+.contact-page {
+    --contact-gold: #E5A817;
+    --contact-gold-light: #FFD700;
+    --contact-gold-bright: #FFF1B8;
+    --contact-white: #FFF9ED;
+    --contact-muted: #C6BBA8;
+    font-family: var(--rc-body-font);
+}
+
+.contact-hero {
+    background:
+        radial-gradient(ellipse 60% 70% at 50% 35%, rgba(229, 168, 23, .16), transparent 70%),
+        linear-gradient(180deg, rgba(9, 7, 5, .55), #090705),
+        url("../Image/1%20(4).jpg") center / cover no-repeat;
+}
+.contact-hero::before { opacity: .5; }
+
+.contact-info-card,
+.contact-form-card {
+    padding: clamp(24px, 3.4vw, 44px);
+    border-radius: 30px;
+}
+.contact-info-card::before,
+.contact-form-card::before { border-radius: 30px; }
+
+.contact-info-item {
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 215, 0, .12);
+    background: rgba(255, 255, 255, .03);
+    transition: border-color .35s ease, background .35s ease, transform .35s ease;
+}
+.contact-info-item:hover {
+    border-color: rgba(255, 215, 0, .45);
+    background: rgba(255, 215, 0, .05);
+    transform: translateX(4px);
+}
+.contact-info-item > div:last-child > span {
+    color: var(--rc-gold-light);
+    letter-spacing: .16em;
+    text-shadow: 0 0 10px rgba(255, 215, 0, .3);
+}
+.contact-info-item a:hover { color: var(--rc-gold-bright); text-shadow: 0 0 12px rgba(255, 215, 0, .4); }
+
+.contact-input-box {
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.contact-input-box:focus-within {
+    border-color: var(--rc-gold-light);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, .14), 0 0 22px rgba(255, 190, 35, .22);
+}
+.contact-input-box > i { color: var(--rc-gold-light); }
+.contact-input-box input,
+.contact-input-box textarea { color: var(--rc-cream); font-family: var(--rc-body-font); }
+
+.contact-social-links a,
+.social-links a {
+    border: 1px solid rgba(255, 215, 0, .4);
+    color: var(--rc-gold-light);
+    transition: all .35s ease;
+}
+.contact-social-links a:hover,
+.social-links a:hover {
+    background: var(--lx-gold-gradient);
+    color: #171006;
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px rgba(255, 215, 0, .5);
+}
+
+/* the map */
+.contact-map { padding: 0 0 clamp(60px, 8vw, 100px); }
+.map-frame {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    height: clamp(340px, 46vw, 520px);
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, .4);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .6), 0 0 44px rgba(255, 190, 35, .12);
+}
+.map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    /* turns the stock white map into a dark gold-tinted one */
+    filter: invert(.92) hue-rotate(180deg) saturate(.7) sepia(.35) brightness(.95) contrast(1.05);
+}
+.map-card {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    z-index: 2;
+    max-width: min(360px, calc(100% - 44px));
+    padding: 20px 22px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 215, 0, .4);
+    background: linear-gradient(145deg, rgba(20, 15, 8, .82), rgba(8, 6, 4, .78));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.map-card h3 { font-size: 22px; margin-bottom: 6px; }
+.map-card p { font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+.map-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1A1004;
+    border: 1px solid rgba(255, 232, 150, .85);
+    background: var(--lx-gold-gradient);
+    background-size: 200% auto;
+    box-shadow: 0 0 18px rgba(255, 190, 35, .3), inset 0 1px 0 rgba(255, 255, 255, .6);
+    transition: all .35s ease;
+}
+.map-card a:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 0 28px rgba(255, 215, 0, .55); }
+
+/* ---------- 16. FOOTER : champagne-gold luxury ---------- */
+.footer {
+    position: relative;
+    background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(229, 168, 23, .08), transparent 70%),
+        linear-gradient(180deg, #0B0907, #060504);
+    border-top: 1px solid rgba(246, 215, 155, .3);
+    font-family: var(--rc-body-font);
+}
+.footer::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: min(540px, 70%);
+    height: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #FFD700, #FFF1B8, #FFD700, transparent);
+    box-shadow: 0 0 18px rgba(255, 215, 0, .7);
+}
+
+.footer-column h3 {
+    display: inline-block;
+    width: fit-content;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    background: linear-gradient(120deg, #FFF1B8, #F6B93B 55%, #E5A817);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: 1px solid rgba(246, 215, 155, .3);
+}
+.footer-column p,
+.footer-column span { color: #BFAF93; }
+.footer-column .footer-highlight,
+.footer-highlight { color: #F6D79B; font-weight: 700; text-shadow: 0 0 12px rgba(246, 185, 59, .25); }
+.footer-column a { color: #E8D9B8; transition: color .3s ease, text-shadow .3s ease, transform .3s ease; }
+.footer-column a:hover { color: #FFD36B; text-shadow: 0 0 12px rgba(246, 185, 59, .4); transform: translateX(3px); }
+.footer-column a i,
+.footer-column p i { color: var(--rc-gold); }
+.footer-description { color: #BFAF93; }
+
+.footer-notice { color: #D9C9A6; border-color: rgba(246, 215, 155, .22); }
+
+.footer-bottom { border-top-color: rgba(246, 215, 155, .22); }
+.footer-bottom span {
+    font-family: var(--rc-script-font) !important;
+    font-size: 18px;
+    background: var(--lx-gold-gradient);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lxShimmer 7s linear infinite;
+}
+
+/* ---------- 17. SCROLL REVEAL (class added by js/site.js) ---------- */
+.lx-reveal { opacity: 0; }
+.lx-reveal.lx-in {
+    opacity: 1;
+    animation: lxRise .95s cubic-bezier(.2, .7, .2, 1) backwards;
+    animation-delay: var(--lx-delay, 0s);
+}
+@keyframes lxRise {
+    from { opacity: 0; transform: translateY(34px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* hero entrance */
+.rc-hero-content, .menu-hero-content, .reservation-hero-content, .contact-hero-content, .about-hero-content {
+    animation: lxHero 1.2s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes lxHero {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lx-reveal { opacity: 1; }
+    .lx-reveal.lx-in,
+    .rc-hero-content, .menu-hero-content, .reservation-hero-content, .contact-hero-content, .about-hero-content,
+    .script-gold, .footer-bottom span { animation: none !important; }
+}
+
+/* ---------- 18. PHONES ---------- */
+@media (max-width: 640px) {
+    .reservation-form-wrapper { border-radius: 26px; }
+    .form-section { border-radius: 20px; }
+    .rc-hero-highlights > div { padding: 7px 12px; }
+    .rc-section-heading > .rc-section-label::before,
+    .rc-section-heading > .rc-section-label::after,
+    .menu-intro > .rc-section-label::before,
+    .menu-intro > .rc-section-label::after,
+    .contact-section-heading > .contact-eyebrow::before,
+    .contact-section-heading > .contact-eyebrow::after,
+    .pricing-heading > .section-eyebrow::before,
+    .pricing-heading > .section-eyebrow::after,
+    .reservation-intro > .section-eyebrow::before,
+    .reservation-intro > .section-eyebrow::after { width: 18px; }
+    body { background-attachment: scroll; }
+}
+
+/* ---------- 19. FLAT SECTION BACKGROUNDS -> transparent so the gold glow shows ---------- */
+.menu-stats-wrap,
+.menu-intro,
+.menu-board,
+.reservation-process { background: transparent; }
+.menu-board { background: radial-gradient(ellipse at 50% 0, rgba(255, 215, 0, .07), transparent 55%); }
+.menu-footnote { background: radial-gradient(ellipse at center, rgba(229, 168, 23, .12), transparent 65%) !important; }
+.reservation-process { border-top: 1px solid rgba(255, 215, 0, .12); border-bottom: 1px solid rgba(255, 215, 0, .12); }
+.form-group input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) sepia(1) saturate(4) hue-rotate(5deg); }
+.booking-summary { background: var(--lx-glass); }
+
+/* =========================================================
+   20. SPACING FIXES  (content never touches a border)
+========================================================= */
+.rc-restaurant-feature {
+    align-items: center;
+    gap: 18px;
+    margin: 18px 0;
+    padding: 18px 24px 18px 20px;
+}
+.rc-restaurant-feature h3 { margin-bottom: 4px; }
+
+.form-section {
+    margin-bottom: 24px;
+    padding: clamp(20px, 3.2vw, 36px);
+}
+.form-section:last-of-type { margin-bottom: 0; }
+.form-section-title { margin-bottom: 26px; }
+.form-grid { gap: 20px 20px; }
+.booking-note { margin-top: 24px; padding: 14px 18px; }
+.booking-summary { margin-top: 26px; padding: clamp(20px, 3vw, 32px); }
+.form-submit-area { padding: 12px 6px 0; }
+.experience-option .experience-card { padding: 22px 16px; }
+
+.contact-info-item { padding: 16px 18px; }
+.contact-form-card .contact-input-box { padding-inline: 4px; }
+
+.footer-column a { line-height: 1.6; }
+.footer-column a i { width: 18px; text-align: center; }
+
+/* =========================================================
+   21. PHONES & TABLETS : fast, smooth, responsive
+========================================================= */
+html { overflow-x: clip; }
+img, iframe, video { max-width: 100%; }
+
+@media (max-width: 1024px) {
+    /* fixed backgrounds + heavy blur are the main cause of jank on phones */
+    body, .contact-page, .about-page { background-attachment: scroll; }
+
+    .reservation-price-card, .group-card, .process-item, .contact-info-card, .contact-form-card,
+    .rc-restaurant-feature, .booking-summary, .kids-price, .rc-price-note, .rc-intro-stats,
+    .experience-option .experience-card, .contact-input-box, .mf-btn,
+    .form-group input, .form-group select, .form-group textarea,
+    .hero-booking-tags span, .hero-booking-info span, .rc-hero-highlights > div {
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+    .reservation-form-wrapper {
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        backdrop-filter: blur(10px) saturate(1.2);
+    }
+
+    /* gold text: keep the gradient, drop the costly animation + glow filter */
+    .rc-hero h1 span, .rc-section-heading h2 span, .rc-special-heading h2 span,
+    .rc-restaurant-content h2 span, .rc-booking-content h2 span, .script-gold,
+    .about-accent, .about-hero-subtitle span, .menu-hero h1 span, .menu-intro h2 span,
+    .reservation-hero h1 span, .group-content h2 span, .contact-page .script-gold,
+    .rc-stat strong, .rc-price-amount strong, .price-amount, .footer-bottom span {
+        animation: none !important;
+        filter: none !important;
+    }
+    .rc-price-card:hover, .rc-category-card:hover, .experience-card:hover,
+    .rc-gallery-item:hover, .reservation-price-card:hover, .group-card:hover,
+    .process-item:hover { transform: none; }
+}
+
+@media (max-width: 768px) {
+    .map-frame iframe { filter: none; }       /* plain map on phones = faster */
+    .rc-hero-highlights { gap: 10px; }
+}
+
+@media (max-width: 640px) {
+    /* 16px inputs stop iOS from zooming in on focus */
+    .form-group input, .form-group select, .form-group textarea,
+    .contact-input-box input, .contact-input-box textarea { font-size: 16px; }
+
+    .form-grid { grid-template-columns: 1fr; gap: 16px; }
+    .experience-options { grid-template-columns: 1fr; gap: 12px; }
+    .summary-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .reservation-main { padding-inline: 0; }
+    .reservation-form-wrapper { padding: 16px; }
+    .form-section { padding: 18px 16px; margin-bottom: 16px; }
+    .form-section-title { gap: 12px; margin-bottom: 20px; }
+
+    .rc-restaurant-feature { padding: 14px 16px; gap: 14px; }
+    .contact-info-item { padding: 12px 14px; }
+    .contact-info-card, .contact-form-card { padding: 22px 16px; }
+
+    .submit-btn, .contact-submit-button, .gold-btn, .gold-outline-btn { width: 100%; justify-content: center; }
+    .footer-column a { min-height: 40px; display: flex; align-items: center; gap: 4px; }
+}
+
+@media (max-width: 380px) {
+    .form-section { padding: 16px 12px; }
+    .summary-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   22. CONTACT PAGE + MAP : fully responsive
+========================================================= */
+.contact-main { padding-inline: clamp(14px, 4vw, 35px); }
+.contact-grid > * { min-width: 0; }
+.contact-info-wrapper, .contact-form-wrapper { min-width: 0; }
+.contact-info-item { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.contact-info-item > div:last-child { min-width: 0; flex: 1; }
+.contact-info-item a, .contact-info-item p { overflow-wrap: anywhere; line-height: 1.55; }
+.contact-info-icon { flex: 0 0 auto; }
+.contact-hero { padding-inline: 18px; }
+
+.contact-map {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 clamp(14px, 4vw, 35px) clamp(50px, 8vw, 100px);
+}
+.map-frame { width: 100%; height: auto; min-height: 0; }
+.map-frame iframe { height: clamp(360px, 46vw, 520px); }
+
+@media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* phones: map on top, address card UNDER it (nothing overlaps the map) */
+@media (max-width: 768px) {
+    .map-frame {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        border-radius: 22px;
+    }
+    .map-frame iframe {
+        order: 1;
+        width: 100%;
+        height: 320px;
+        flex: none;
+    }
+    .map-card {
+        order: 2;
+        position: static;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 18px 18px 20px;
+        border: 0;
+        border-top: 1px solid rgba(255, 215, 0, .35);
+        border-radius: 0;
+        background: linear-gradient(145deg, rgba(20, 15, 8, .96), rgba(8, 6, 4, .96));
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+    .map-card a { width: 100%; justify-content: center; padding: 13px 18px; font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+    .contact-hero h1 { font-size: clamp(32px, 9.5vw, 42px); }
+    .contact-hero p { font-size: 15px; }
+    .contact-section-heading h2, .contact-info-heading h2 { font-size: clamp(26px, 8vw, 32px); }
+    .contact-form-heading h2 { font-size: clamp(24px, 7vw, 30px); }
+    .map-frame iframe { height: 280px; }
+    .contact-info-icon { width: 42px; height: 42px; }
+    .contact-hero-button { width: auto; }
+    .contact-social-links a { width: 42px; height: 42px; }
+}
+
+/* ---------- 23. MAP : always full width, never tiny ---------- */
+.contact-map .map-frame {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: none;
+    animation: none;
+    opacity: 1;
+}
+.contact-map .map-frame iframe {
+    display: block;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: clamp(360px, 46vw, 520px);
+    border: 0;
+}
+@media (max-width: 768px) {
+    .contact-map .map-frame { display: block; }
+    .contact-map .map-frame iframe { height: 380px; filter: none; }
+    .contact-map .map-card { position: static; width: 100%; max-width: none; }
+}
+@media (max-width: 480px) {
+    .contact-map .map-frame iframe { height: 340px; }
+}
+
+/* ---------- FOOTER CREDIT (Developed by LightHouse Lab) ---------- */
+.footer-tagline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.footer-credit {
+    color: #91897c;
+    font-size: 14px;
+    letter-spacing: .4px;
+}
+
+.footer-credit a {
+    color: var(--rc-gold, #E5A817);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .25s ease, border-color .25s ease;
+}
+
+.footer-credit a:hover,
+.footer-credit a:focus-visible {
+    color: #FFF1B8;
+    border-bottom-color: currentColor;
+}
+
+@media (max-width: 768px) {
+    .footer-tagline { align-items: center; text-align: center; }
+}
+
+@media (max-width: 520px) {
+    .footer-tagline { align-items: flex-start; text-align: left; }
+}
